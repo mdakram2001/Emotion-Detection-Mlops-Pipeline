@@ -1,0 +1,118 @@
+C:\Users\HP>cd C:\Users\HP\Desktop\MLOps
+C:\Users\HP\Desktop\MLOps>mkdir End-to-End-MLOps-Pipeline
+C:\Users\HP\Desktop\MLOps>cd End-to-End-MLOps-Pipeline
+C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline>cookiecutter -c v1 https://github.com/drivendata/cookiecutter-data-science
+
+You've downloaded C:\Users\HP\.cookiecutters\cookiecutter-data-science before. Is it okay to delete and re-download it?
+[y/n] (y): y
+  [1/8] project_name (project_name): Emotion Detection Pipeline
+  [2/8] repo_name (emotion_detection_pipeline): Emotion Detection Pipeline
+  [3/8] author_name (Your name (or your organization/company/team)): Md Ahmod Akram Choudhury
+  [4/8] description (A short description of the project.): ML Pipeline to detect emotions from text.
+  [5/8] Select open_source_license
+    1 - MIT
+    2 - BSD-3-Clause
+    3 - No license file
+    Choose from [1/2/3] (1): 3
+  [6/8] s3_bucket ([OPTIONAL] your-bucket-for-syncing-data (do not include 's3://')):
+  [7/8] aws_profile (default):
+  [8/8] Select python_interpreter
+    1 - python3
+    2 - python
+    Choose from [1/2] (1): 1
+
+C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline>cd "Emotion Detection Pipeline"
+C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline>python3 -m venv venv
+C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline>venv\Scripts\Activate
+(venv) C:\Users\HP>cd C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline>code .
+
+
+## NOW REDESIGN THE STRUCTURE ACCORDING TO YOUR NEEDS ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git init
+Initialized empty Git repository in C:/Users/HP/Desktop/MLOps/End-to-End-MLOps-Pipeline/Emotion Detection Pipeline/.git/
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc init
+Initialized DVC repository.
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip install numpy, pandas
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip install scikit-learn
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip install nltk
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip install PyYAML
+
+
+## ADDING THE CONTENT IN DATA INGESTION FILE ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc stage add -n data_ingestion -d src/data/data_ingestion.py -o data/raw python src/data/data_ingestion.py
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc repro
+
+
+## ADDING THE CONTENT IN DATA PREPROCESSING FILE ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc stage add -n data_preprocessing -d src/data/data_preprocessing.py -d data/raw -o data/processed python src/data/data_preprocessing.py
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc repro
+
+
+## Show Pipeline Diagram ##
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc dag
+
+
+## ADDING THE CONTENT IN FEATURE ENGINEERING FILE ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc stage add -n feature_engineering -d src/features/feature_engineering.py -d data/interim -o data/processed python src/features/feature_engineering.py
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc repro
+
+
+## ADDING THE CONTENT IN MODEL BUILDING FILE ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc stage add -n model_building -d src/models/model_building.py -d data/processed -o model/model.pkl python src/models/model_building.py
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc repro
+
+
+## ADDING THE CONTENT IN MODEL EVALUATION FILE ##
+
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc stage add -n model_evaluation `
+>>     -d src/models/model_evaluation.py `
+>>     -d data/processed `
+>>     -d model/model.pkl `
+>>     -M reports/metrics.json `
+>>     python src/models/model_evaluation.py
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc repro
+
+
+## TO VIEW THE METRICS WE USE ##
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> dvc metrics show
+
+Path                  accuracy    auc      precision    recall
+reports\metrics.json  0.29513     0.61948  0.27918      0.29513
+
+
+## NOW MANUALLY ADDING PARAMETERS TO params.yaml FILE (Can also be written in 'dvc add stage' command with '-p' flag) ##
+
+## MAKING THE CODE OF EACH FILE MORE MODULAR (use functions) AND ADDING TYPE HINTING. ##
+
+## ADDING EXCEPTION HANDLING IN EACH FILE WHERE NEED & ADDING LOGGING & LOG FILE HANDLING TO TRACK PROGRESS. ##
+
+## TO ADD ALL THE DEPENDENCIES IN REQUIREMENTS.TXT FILE ##
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip freeze > requirements.txt
+
+## TO SEE ALL THE DEPENDENCIES INSTALLED ##
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> pip list
+
