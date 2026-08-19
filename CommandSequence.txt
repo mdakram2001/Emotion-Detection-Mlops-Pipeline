@@ -136,3 +136,11 @@ reports\metrics.json  0.29513     0.61948  0.27918      0.29513
 
 
 ## ADDING TF-IDF VECTORIZER REPLACING BAG OF WORDS ##
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git add .
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git commit - "feat: implement TF-IDF vectorizer for feature engineering and update DVC pipeline dependencies"
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git branch -M main
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git push -u origin main
