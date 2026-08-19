@@ -4,7 +4,7 @@ import yaml
 import numpy as np
 import pandas as pd
 from sklearn.preprocessing import LabelEncoder
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
 
 # Configure logging
 logging.basicConfig(
@@ -75,34 +75,34 @@ def encode_labels(
         raise
 
 
-def apply_bow(
+def apply_tfidf(
     train_df: pd.DataFrame,
     test_df: pd.DataFrame,
     max_features: int,
     text_column: str = "content",
     label_column: str = "sentiment",
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Apply Bag-of-Words (CountVectorizer) feature extraction."""
+    """Apply TfIdf (TfidfVectorizer) feature extraction."""
     try:
-        logger.info(f"Applying Bag-of-Words with max_features={max_features}")
+        logger.info(f"Applying TfIdf with max_features={max_features}")
         X_train = train_df[text_column].values
         y_train = train_df[label_column].values
 
         X_test = test_df[text_column].values
         y_test = test_df[label_column].values
 
-        vectorizer = CountVectorizer(max_features=max_features)
-        X_train_bow = vectorizer.fit_transform(X_train)
-        X_test_bow = vectorizer.transform(X_test)
+        vectorizer = TfidfVectorizer(max_features=max_features)
+        X_train_tfidf = vectorizer.fit_transform(X_train)
+        X_test_tfidf = vectorizer.transform(X_test)
 
-        train_processed_df = pd.DataFrame(X_train_bow.toarray())
+        train_processed_df = pd.DataFrame(X_train_tfidf.toarray())
         train_processed_df["label"] = y_train
 
-        test_processed_df = pd.DataFrame(X_test_bow.toarray())
+        test_processed_df = pd.DataFrame(X_test_tfidf.toarray())
         test_processed_df["label"] = y_test
 
         logger.info(
-            f"BoW feature extraction complete. Train features shape: {train_processed_df.shape}, "
+            f"tfidf feature extraction complete. Train features shape: {train_processed_df.shape}, "
             f"Test features shape: {test_processed_df.shape}"
         )
         return train_processed_df, test_processed_df
@@ -110,7 +110,7 @@ def apply_bow(
         logger.error(f"Missing column in DataFrame: {e}")
         raise
     except Exception as e:
-        logger.error(f"Error during BoW feature extraction: {e}")
+        logger.error(f"Error during tfidf feature extraction: {e}")
         raise
 
 
@@ -141,7 +141,7 @@ def main() -> None:
         max_features = load_params(params_path)
         train_data, test_data = load_data(train_path, test_path)
         train_data, test_data, _ = encode_labels(train_data, test_data)
-        train_df, test_df = apply_bow(train_data, test_data, max_features=max_features)
+        train_df, test_df = apply_tfidf(train_data, test_data, max_features=max_features)
         save_data(train_df, test_df, output_dir)
         logger.info("=== Feature Engineering Stage Completed Successfully ===")
     except Exception as e:
