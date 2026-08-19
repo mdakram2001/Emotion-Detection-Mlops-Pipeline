@@ -144,3 +144,7 @@ reports\metrics.json  0.29513     0.61948  0.27918      0.29513
 (venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git branch -M main
 
 (venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git push -u origin main
+
+## Adding Version Tag  ##
+
+(venv) PS C:\Users\HP\Desktop\MLOps\End-to-End-MLOps-Pipeline\Emotion Detection Pipeline> git tag -a v2.0 -m "Release V2 with Tf-Idf"
